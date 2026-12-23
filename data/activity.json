@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-23 15:23",
+    "category": "Marks",
+    "message": "Saved English mark (75.0) for Ravindu Wathsula (GS-007)"
+  },
+  {
+    "timestamp": "2026-12-23 15:23",
+    "category": "Marks",
+    "message": "Saved History mark (100.0) for Ravindu Wathsula (GS-007)"
+  },
+  {
+    "timestamp": "2026-12-23 15:22",
+    "category": "Marks",
+    "message": "Saved ICT mark (85.0) for Ravindu Wathsula (GS-007)"
+  },
+  {
+    "timestamp": "2026-12-23 15:22",
+    "category": "Marks",
+    "message": "Saved Science mark (58.0) for Ravindu Wathsula (GS-007)"
+  },
+  {
+    "timestamp": "2026-12-23 15:22",
+    "category": "Marks",
+    "message": "Saved Mathematics mark (98.0) for Ravindu Wathsula (GS-007)"
+  },
+  {
+    "timestamp": "2026-12-23 15:22",
+    "category": "Student",
+    "message": "Added student Ravindu Wathsula (GS-007)"
+  },
+  {
     "timestamp": "2026-12-23 14:41",
     "category": "Student",
     "message": "Loaded sample dataset (6 students)"

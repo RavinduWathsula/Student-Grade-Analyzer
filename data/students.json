@@ -64,5 +64,16 @@
       "ICT": 90.0,
       "History": 84.0
     }
+  },
+  {
+    "student_id": "GS-007",
+    "name": "Ravindu Wathsula",
+    "marks": {
+      "Mathematics": 98.0,
+      "Science": 58.0,
+      "ICT": 85.0,
+      "History": 100.0,
+      "English": 75.0
+    }
   }
 ]

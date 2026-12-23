@@ -15,6 +15,7 @@ from core.storage import (
 )
 from ui.analytics_view import AnalyticsView
 from ui.dashboard_view import DashboardView
+from ui.icons import get_sidebar_icons
 from ui.marks_entry_view import MarksEntryView
 from ui.reports_view import ReportsView
 from ui.settings_view import SettingsView
@@ -24,13 +25,13 @@ from ui.top_performers_view import TopPerformersView
 
 
 NAV_ITEMS = [
-    ("dashboard", "📊", "Dashboard"),
-    ("students", "👥", "Students"),
-    ("marks_entry", "✏️", "Marks Entry"),
-    ("analytics", "📈", "Analytics"),
-    ("top_performers", "🏆", "Top Performers"),
-    ("reports", "📄", "Reports"),
-    ("settings", "⚙️", "Settings"),
+    ("dashboard", "Dashboard"),
+    ("students", "Students"),
+    ("marks_entry", "Marks Entry"),
+    ("analytics", "Analytics"),
+    ("top_performers", "Top Performers"),
+    ("reports", "Reports"),
+    ("settings", "Settings"),
 ]
 
 
@@ -45,6 +46,7 @@ class GradeSphereApp(ctk.CTk):
         self._current_page = "dashboard"
         self._nav_buttons = {}
         self._views = {}
+        self._icons = get_sidebar_icons(color="#E2E8F0", size=17)
 
         ctk.set_appearance_mode(self._settings.get("appearance_mode", "Light"))
         ctk.set_default_color_theme("blue")
@@ -141,29 +143,33 @@ class GradeSphereApp(ctk.CTk):
 
         # Brand Header
         brand_box = ctk.CTkFrame(sidebar, fg_color="transparent")
-        brand_box.pack(fill="x", padx=20, pady=(24, 20))
+        brand_box.pack(fill="x", padx=20, pady=(24, 18))
 
         ctk.CTkLabel(
             brand_box,
-            text="🎓 GradeSphere",
+            text="  GradeSphere",
+            image=self._icons["brand"],
+            compound="left",
             font=FONTS["brand"],
             text_color="#FFFFFF",
         ).pack(anchor="w")
 
         ctk.CTkLabel(
             brand_box,
-            text="Academic Analytics",
+            text="Smart Performance Analyzer",
             font=FONTS["small"],
             text_color="#94A3B8",
-        ).pack(anchor="w", pady=(2, 0))
+        ).pack(anchor="w", pady=(4, 0))
 
         ctk.CTkFrame(sidebar, height=1, fg_color="#1E293B").pack(fill="x", padx=16, pady=(0, 14))
 
-        # Navigation Buttons
-        for page_key, icon, label in NAV_ITEMS:
+        # Navigation Buttons (pixel-aligned crisp Pillow icons)
+        for page_key, label in NAV_ITEMS:
             btn = ctk.CTkButton(
                 sidebar,
-                text=f"  {icon}   {label}",
+                text=f"  {label}",
+                image=self._icons[page_key],
+                compound="left",
                 anchor="w",
                 height=42,
                 corner_radius=10,
@@ -215,11 +221,10 @@ class GradeSphereApp(ctk.CTk):
         }
         for key, view_cls in view_classes.items():
             view = view_cls(self.content_container, app=self)
-            view.grid(row=0, column=0, sticky="nsew")
             self._views[key] = view
 
     def navigate(self, page_key):
-        """Switch to the selected page, highlight sidebar item, and refresh data."""
+        """Switch to the selected page cleanly (grid_forget inactive CTkScrollableFrames)."""
         if page_key not in self._views:
             raise ValueError(f"Unknown page key: {page_key}")
 
@@ -236,6 +241,11 @@ class GradeSphereApp(ctk.CTk):
                     text_color=COLORS["sidebar_text"],
                 )
 
+        # Hide all inactive scrollable views so only the active page is displayed
+        for key, view in self._views.items():
+            if key != page_key:
+                view.grid_forget()
+
         active_view = self._views[page_key]
+        active_view.grid(row=0, column=0, sticky="nsew")
         active_view.refresh()
-        active_view.tkraise()
