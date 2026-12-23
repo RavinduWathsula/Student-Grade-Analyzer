@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest cache
+.pytest_cache/
+
+# Temporary and log files
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

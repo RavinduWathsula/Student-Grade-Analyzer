@@ -26,12 +26,12 @@ class TestGradeBoundariesAndEdgeCases(unittest.TestCase):
             (0.0, "F"),
             (39.99, "F"),
             (40.0, "D"),
-            (49.99, "D"),
-            (50.0, "C"),
+            (54.99, "D"),
+            (55.0, "C"),
             (64.99, "C"),
             (65.0, "B"),
-            (79.99, "B"),
-            (80.0, "A"),
+            (74.99, "B"),
+            (75.0, "A"),
             (100.0, "A"),
         ]
         for score, expected_grade in boundary_cases:

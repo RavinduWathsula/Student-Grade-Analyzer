@@ -17,12 +17,29 @@
 
 ---
 
+## Grading & Pass/Fail Policy
+
+Because the Week 1 internship specification does not mandate fixed letter-grade cutoffs, GradeSphere documents and applies the following **configurable default grading policy** (customizable in `config.py` or the **Settings** page):
+
+| Grade | Average Range |
+| :---: | :--- |
+| **A** | `75.0 – 100.0` |
+| **B** | `65.0 – 74.99` |
+| **C** | `55.0 – 64.99` |
+| **D** | `40.0 – 54.99` |
+| **F** | Below `40.0` (`0.0 – 39.99`) |
+
+**Default Passing Rule:** A student **Passes** only if their overall average is **at least `40`** *and* **every individual subject mark is at least `40`**.
+
+---
+
 ## Technology Stack
 
 - **Python 3** (standard library: `json`, `math`, `pathlib`, `datetime`, `unittest`)
 - **CustomTkinter** – Desktop GUI framework
 - **Matplotlib** – Embedded performance charts
 - **ReportLab** – Professional PDF report generation
+- **pytest** – Automated test runner
 
 ---
 
@@ -96,8 +113,8 @@ python main.py
 
 ## Testing
 
-Run the complete automated test suite (unit tests, boundary tests, storage safety tests, PDF export tests, and UI navigation/persistence tests):
+Run the complete automated test suite using `pytest` (or `unittest`):
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m pytest -v
 ```

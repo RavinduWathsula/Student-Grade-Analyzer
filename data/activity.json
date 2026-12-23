@@ -1,5 +1,15 @@
 [
   {
+    "timestamp": "2026-12-23 15:59",
+    "category": "Report",
+    "message": "Exported student PDF for Nethmi Silva (GS-002)"
+  },
+  {
+    "timestamp": "2026-12-23 15:26",
+    "category": "Report",
+    "message": "Exported class PDF from Dashboard: class_performance_report_20261223_152649.pdf"
+  },
+  {
     "timestamp": "2026-12-23 15:23",
     "category": "Marks",
     "message": "Saved English mark (75.0) for Ravindu Wathsula (GS-007)"

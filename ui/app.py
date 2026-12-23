@@ -249,3 +249,12 @@ class GradeSphereApp(ctk.CTk):
         active_view = self._views[page_key]
         active_view.grid(row=0, column=0, sticky="nsew")
         active_view.refresh()
+
+    def open_marks_for_student(self, student_id):
+        """Navigate directly to Marks Entry with a specific student pre-selected."""
+        marks_view = self._views["marks_entry"]
+        for student in self._students:
+            if student.get("student_id") == student_id:
+                marks_view.selected_student_var.set(f"{student['student_id']} — {student['name']}")
+                break
+        self.navigate("marks_entry")

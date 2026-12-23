@@ -40,16 +40,18 @@ DEFAULT_SUBJECTS = [
     "History",
 ]
 
-# Configurable default grading scale (minimum average required for each grade):
-#   A : 80.0 to 100.0
-#   B : 65.0 to 79.99
-#   C : 50.0 to 64.99
-#   D : 40.0 to 49.99
-#   F :  0.0 to 39.99
+# Configurable default grading scale (minimum average required for each grade).
+# Because the internship brief does not specify exact grade boundaries,
+# GradeSphere defines and documents this clear default policy (customizable in Settings):
+#   A : 75.0 to 100.0
+#   B : 65.0 to 74.99
+#   C : 55.0 to 64.99
+#   D : 40.0 to 54.99
+#   F : Below 40.0 (0.0 to 39.99)
 DEFAULT_GRADING_SCALE = {
-    "A": 80.0,
+    "A": 75.0,
     "B": 65.0,
-    "C": 50.0,
+    "C": 55.0,
     "D": 40.0,
     "F": 0.0,
 }

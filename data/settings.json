@@ -3,9 +3,9 @@
   "pass_mark": 40.0,
   "weak_subject_threshold": 50.0,
   "grading_scale": {
-    "A": 80.0,
+    "A": 75.0,
     "B": 65.0,
-    "C": 50.0,
+    "C": 55.0,
     "D": 40.0,
     "F": 0.0
   }

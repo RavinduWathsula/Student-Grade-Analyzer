@@ -81,12 +81,12 @@ class TestGradeAssignment(unittest.TestCase):
 
     def test_default_grading_scale_boundaries(self):
         self.assertEqual(assign_grade(100), "A")
-        self.assertEqual(assign_grade(80), "A")
-        self.assertEqual(assign_grade(79.99), "B")
+        self.assertEqual(assign_grade(75), "A")
+        self.assertEqual(assign_grade(74.99), "B")
         self.assertEqual(assign_grade(65), "B")
         self.assertEqual(assign_grade(64.99), "C")
-        self.assertEqual(assign_grade(50), "C")
-        self.assertEqual(assign_grade(49.99), "D")
+        self.assertEqual(assign_grade(55), "C")
+        self.assertEqual(assign_grade(54.99), "D")
         self.assertEqual(assign_grade(40), "D")
         self.assertEqual(assign_grade(39.99), "F")
         self.assertEqual(assign_grade(0), "F")

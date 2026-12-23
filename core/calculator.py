@@ -137,12 +137,12 @@ def calculate_average_marks(marks):
 def assign_grade(average, grading_scale=None):
     """Assign a letter grade based on a student's average mark.
 
-    Default scale boundaries:
-        A : 80.0 - 100.0
-        B : 65.0 - 79.99
-        C : 50.0 - 64.99
-        D : 40.0 - 49.99
-        F :  0.0 - 39.99
+    Default scale boundaries (configurable in config.py / Settings):
+        A : 75.0 - 100.0
+        B : 65.0 - 74.99
+        C : 55.0 - 64.99
+        D : 40.0 - 54.99
+        F :  0.0 - 39.99 (Below 40)
 
     Args:
         average (int | float): Average score between 0 and 100.
