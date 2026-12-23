@@ -1,0 +1,68 @@
+[
+  {
+    "student_id": "GS-001",
+    "name": "Alex Perera",
+    "marks": {
+      "Mathematics": 86.0,
+      "Science": 82.0,
+      "English": 88.0,
+      "ICT": 92.0,
+      "History": 76.0
+    }
+  },
+  {
+    "student_id": "GS-002",
+    "name": "Nethmi Silva",
+    "marks": {
+      "Mathematics": 94.0,
+      "Science": 91.0,
+      "English": 96.0,
+      "ICT": 95.0,
+      "History": 89.0
+    }
+  },
+  {
+    "student_id": "GS-003",
+    "name": "Kasun Fernando",
+    "marks": {
+      "Mathematics": 36.0,
+      "Science": 44.0,
+      "English": 58.0,
+      "ICT": 52.0,
+      "History": 41.0
+    }
+  },
+  {
+    "student_id": "GS-004",
+    "name": "Tharushi Jayawardena",
+    "marks": {
+      "Mathematics": 72.0,
+      "Science": 68.0,
+      "English": 79.0,
+      "ICT": 84.0,
+      "History": 65.0
+    }
+  },
+  {
+    "student_id": "GS-005",
+    "name": "Dineth Bandara",
+    "marks": {
+      "Mathematics": 55.0,
+      "Science": 52.0,
+      "English": 61.0,
+      "ICT": 64.0,
+      "History": 48.0
+    }
+  },
+  {
+    "student_id": "GS-006",
+    "name": "Kavindi Wickramasinghe",
+    "marks": {
+      "Mathematics": 88.0,
+      "Science": 85.0,
+      "English": 81.0,
+      "ICT": 90.0,
+      "History": 84.0
+    }
+  }
+]

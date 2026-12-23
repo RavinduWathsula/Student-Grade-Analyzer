@@ -1,0 +1,20 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+
+# Generated PDF reports (keep folder via .gitkeep)
+data/exports/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
