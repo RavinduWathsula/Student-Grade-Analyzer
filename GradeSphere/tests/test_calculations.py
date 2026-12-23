@@ -106,6 +106,12 @@ def test_pass_when_marks_are_exactly_40():
     assert calculate_status(marks, avg) == "Pass"
 
 
+def test_zero_perfect_and_just_below_pass_boundary():
+    assert calculate_student_performance({"Math": 0})["status"] == "Fail"
+    assert calculate_student_performance({"Math": 100})["status"] == "Pass"
+    assert calculate_student_performance({"Math": 39.99})["status"] == "Fail"
+
+
 # ------------------------------------------------------------------
 # 4. Combined Student Performance Summary
 # ------------------------------------------------------------------

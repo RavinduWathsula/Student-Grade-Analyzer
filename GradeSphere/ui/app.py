@@ -3,12 +3,18 @@
 import customtkinter as ctk
 
 from config import APP_NAME
-from storage.json_storage import load_students, save_students
-from ui.components import EmptyState, NotificationBanner, SearchField
+from core.calculations import calculate_student_performance
+from storage.json_storage import load_settings, load_students, save_settings, save_students
+from ui.analytics import AnalyticsPage
+from ui.components import NotificationBanner, SearchField
 from ui.dashboard import DashboardPage
 from ui.icons import load_icon_set
+from ui.marks import MarksManagementPage
+from ui.reports import ReportsPage
 from ui.sidebar import Sidebar
 from ui.students import StudentsPage
+from ui.top_performers import TopPerformersPage
+from ui.settings import SettingsPage
 from ui.theme import COLORS, FONTS, SPACING, WINDOW_CONFIG
 
 PAGE_METADATA = {
@@ -56,7 +62,8 @@ class GradeSphereApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        ctk.set_appearance_mode("Light")
+        self.settings = load_settings()
+        ctk.set_appearance_mode(self.settings["theme"])
         ctk.set_default_color_theme("blue")
 
         self.title(APP_NAME)
@@ -65,6 +72,13 @@ class GradeSphereApp(ctk.CTk):
 
         self.icons = load_icon_set()
         self.students = load_students()
+        for student in self.students:
+            student.update(calculate_student_performance(
+                student["subjects"],
+                grading_scale=self.settings["grading_scale"],
+                pass_mark=self.settings["minimum_average"],
+                min_subject_mark=self.settings["minimum_subject_mark"],
+            ))
         self.current_page = "overview"
         self._views = {}
 
@@ -161,6 +175,8 @@ class GradeSphereApp(ctk.CTk):
             width=70,
             command=self._toggle_theme,
         )
+        if self.settings["theme"] == "Dark":
+            self.theme_switch.select()
         self.theme_switch.pack(side="left", padx=(0, 16))
 
         # User profile chip labelled Administrator
@@ -198,6 +214,33 @@ class GradeSphereApp(ctk.CTk):
         """Persist student records to data/students.json atomically."""
         save_students(self.students)
 
+    def save_academic_settings(self, settings):
+        """Apply a validated policy, recalculate current records, and persist it."""
+        recalculated = []
+        for student in self.students:
+            result = calculate_student_performance(
+                student["subjects"],
+                grading_scale=settings["grading_scale"],
+                pass_mark=settings["minimum_average"],
+                min_subject_mark=settings["minimum_subject_mark"],
+            )
+            recalculated.append({**student, **result})
+        previous_settings = self.settings
+        save_settings(settings)
+        try:
+            save_students(recalculated)
+        except OSError:
+            try:
+                save_settings(previous_settings)
+            except OSError:
+                pass
+            raise
+        self.settings = settings
+        self.students = recalculated
+        for key, view in self._views.items():
+            if key != "settings" and hasattr(view, "refresh"):
+                view.refresh()
+
     def notify(self, message, variant="info"):
         """Show a dismissible notification banner below the top header."""
         self.notification.show(message, variant=variant)
@@ -210,6 +253,11 @@ class GradeSphereApp(ctk.CTk):
     def _toggle_theme(self):
         mode = "Dark" if self.theme_switch.get() == 1 else "Light"
         ctk.set_appearance_mode(mode)
+        self.settings["theme"] = mode
+        try:
+            save_settings(self.settings)
+        except OSError as exc:
+            self.notify(f"Theme changed for this session but could not be saved: {exc}", variant="warning")
         active = self._views.get(self.current_page)
         if active is not None and hasattr(active, "refresh"):
             active.refresh()
@@ -221,21 +269,19 @@ class GradeSphereApp(ctk.CTk):
             active_view.on_search(query)
 
     def _build_shell_views(self):
-        """Mount Phase 6 Dashboard & Students pages plus shell placeholders for later phases."""
+        """Mount Overview, Students, Marks Management, Analytics, and Reports pages."""
         self._views["overview"] = DashboardPage(self.content_host, app=self)
         self._views["students"] = StudentsPage(self.content_host, app=self)
+        self._views["marks"] = MarksManagementPage(self.content_host, app=self)
+        self._views["analytics"] = AnalyticsPage(self.content_host, app=self)
+        self._views["reports"] = ReportsPage(self.content_host, app=self)
+        self._views["top_performers"] = TopPerformersPage(self.content_host, app=self)
+        self._views["settings"] = SettingsPage(self.content_host, app=self)
 
-        for key, (title, description, _show_search) in PAGE_METADATA.items():
-            if key in self._views:
-                continue
-            frame = ctk.CTkScrollableFrame(self.content_host, fg_color=COLORS["bg"], corner_radius=0)
-            self._views[key] = frame
-            EmptyState(
-                frame,
-                title=f"{title} — Scheduled for Upcoming Phase",
-                description=description,
-                icon=self.icons["empty"],
-            ).pack(fill="x", padx=SPACING["page_pad_x"], pady=SPACING["page_pad_y"])
+        missing_views = set(PAGE_METADATA) - set(self._views)
+        if missing_views:
+            missing_pages = ", ".join(sorted(missing_views))
+            raise RuntimeError(f"Pages have no registered view: {missing_pages}")
 
     def navigate(self, page_key):
         """Switch active page cleanly using grid_forget() + grid()."""

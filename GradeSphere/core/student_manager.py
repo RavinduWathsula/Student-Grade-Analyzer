@@ -68,6 +68,7 @@ def add_student(
     subjects,
     grading_scale=None,
     pass_mark=PASS_MARK,
+    min_subject_mark=None,
 ):
     """Validate inputs, compute performance, and append a new student record.
 
@@ -85,6 +86,7 @@ def add_student(
         subjects,
         grading_scale=grading_scale,
         pass_mark=pass_mark,
+        min_subject_mark=min_subject_mark,
     )
 
     student_record = {
@@ -107,6 +109,7 @@ def update_student(
     subjects=None,
     grading_scale=None,
     pass_mark=PASS_MARK,
+    min_subject_mark=None,
 ):
     """Update an existing student's name and/or subjects and recalculate performance.
 
@@ -125,6 +128,7 @@ def update_student(
         subjects_to_evaluate,
         grading_scale=grading_scale,
         pass_mark=pass_mark,
+        min_subject_mark=min_subject_mark,
     )
 
     student["subjects"] = performance["subjects"]

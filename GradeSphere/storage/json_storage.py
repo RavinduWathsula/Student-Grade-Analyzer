@@ -10,12 +10,13 @@ Features:
 """
 
 import json
+import math
 import os
 import shutil
 import tempfile
 from pathlib import Path
 
-from config import STUDENTS_FILE
+from config import DEFAULT_SETTINGS, SETTINGS_FILE, STUDENTS_FILE
 
 
 def ensure_storage_file(file_path=STUDENTS_FILE):
@@ -217,3 +218,58 @@ def delete_stored_student(student_id, file_path=STUDENTS_FILE):
         save_students(remaining, file_path=file_path)
 
     return deleted
+
+
+def load_settings(file_path=SETTINGS_FILE):
+    """Load saved preferences, falling back safely to the application defaults."""
+    path = Path(file_path)
+    try:
+        values = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return _copy_default_settings()
+    if not isinstance(values, dict):
+        return _copy_default_settings()
+    settings = _copy_default_settings()
+    settings.update({key: values[key] for key in settings if key in values})
+    if settings["theme"] not in ("Light", "Dark"):
+        settings["theme"] = "Light"
+    try:
+        scale = settings["grading_scale"]
+        if not isinstance(scale, dict) or set(scale) != {"A", "B", "C", "D", "F"}:
+            raise ValueError
+        scale = {grade: float(scale[grade]) for grade in ("A", "B", "C", "D", "F")}
+        if not all(math.isfinite(mark) and 0 <= mark <= 100 for mark in scale.values()):
+            raise ValueError
+        if not (100 >= scale["A"] > scale["B"] > scale["C"] > scale["D"] > scale["F"] == 0):
+            raise ValueError
+        settings["grading_scale"] = scale
+    except (TypeError, ValueError, KeyError):
+        settings["grading_scale"] = dict(DEFAULT_SETTINGS["grading_scale"])
+    for key in ("minimum_average", "minimum_subject_mark"):
+        try:
+            mark = float(settings[key])
+            if not math.isfinite(mark) or not 0 <= mark <= 100:
+                raise ValueError
+            settings[key] = mark
+        except (TypeError, ValueError):
+            settings[key] = DEFAULT_SETTINGS[key]
+    return settings
+
+
+def _copy_default_settings():
+    return {
+        "theme": DEFAULT_SETTINGS["theme"],
+        "grading_scale": dict(DEFAULT_SETTINGS["grading_scale"]),
+        "minimum_average": DEFAULT_SETTINGS["minimum_average"],
+        "minimum_subject_mark": DEFAULT_SETTINGS["minimum_subject_mark"],
+    }
+
+
+def save_settings(settings, file_path=SETTINGS_FILE):
+    """Persist app preferences as readable UTF-8 JSON."""
+    if not isinstance(settings, dict):
+        raise ValueError("Settings must be provided as a dictionary.")
+    path = Path(file_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path

@@ -2,7 +2,6 @@
 
 import customtkinter as ctk
 
-from config import PASS_MARK
 from core.analytics import get_dashboard_metrics
 from ui.charts import (
     build_grade_distribution_figure,
@@ -35,7 +34,9 @@ class DashboardPage(ctk.CTkScrollableFrame):
         self._canvases.clear()
 
         students = self.app.students
-        metrics = get_dashboard_metrics(students)
+        minimum_average = self.app.settings["minimum_average"]
+        minimum_subject = self.app.settings["minimum_subject_mark"]
+        metrics = get_dashboard_metrics(students, grading_scale=self.app.settings["grading_scale"])
         dark_mode = self.app.is_dark_mode()
 
         # ------------------------------------------------------------------
@@ -134,7 +135,7 @@ class DashboardPage(ctk.CTkScrollableFrame):
             (
                 "Class Average",
                 f"{metrics['class_average']:.1f}%",
-                f"Passing threshold ≥ {PASS_MARK:.0f}%",
+                f"Minimum average ≥ {minimum_average:g}%",
                 "AVERAGE",
                 "secondary",
                 COLORS["secondary"],
@@ -143,7 +144,7 @@ class DashboardPage(ctk.CTkScrollableFrame):
             (
                 "Pass Percentage",
                 f"{metrics['pass_percentage']:.1f}%",
-                "Avg ≥ 40 and every subject ≥ 40",
+                f"Average ≥ {minimum_average:g} and subjects ≥ {minimum_subject:g}",
                 "PASS RATE",
                 "success" if metrics["pass_percentage"] >= 60 else "warning",
                 COLORS["success"] if metrics["pass_percentage"] >= 60 else COLORS["warning"],
@@ -198,12 +199,12 @@ class DashboardPage(ctk.CTkScrollableFrame):
         subj_card = SectionCard(
             charts_row,
             "Subject Performance Summary",
-            f"Average score per subject compared against pass mark ({PASS_MARK:.0f}%)",
+            f"Average score per subject compared against subject threshold ({minimum_subject:g}%)",
         )
         subj_card.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
         subj_fig = build_subject_performance_figure(
             metrics["subject_performance"],
-            pass_mark=PASS_MARK,
+            pass_mark=minimum_subject,
             dark_mode=dark_mode,
         )
         self._canvases.append(embed_figure(subj_card.body, subj_fig))

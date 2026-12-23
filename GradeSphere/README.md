@@ -5,7 +5,7 @@ A beginner-friendly Python 3 desktop application for managing student marks, cal
 ## Project Architecture
 
 - `core/` – Business logic (`calculations.py`, `student_manager.py`, `analytics.py`, `validators.py`)
-- `ui/` – CustomTkinter desktop interface (`app.py`, `sidebar.py`, `dashboard.py`, `students.py`, `marks.py`, `analytics.py`, `reports.py`, `settings.py`)
+- `ui/` – CustomTkinter desktop interface (`app.py`, `sidebar.py`, `dashboard.py`, `students.py`, `marks.py`, `analytics.py`, `top_performers.py`, `reports.py`, `settings.py`)
 - `storage/` – Local JSON persistence (`json_storage.py`)
 - `reports/` – ReportLab PDF generation (`pdf_generator.py`)
 - `data/` – Local student records (`students.json`)
@@ -26,7 +26,11 @@ A beginner-friendly Python 3 desktop application for managing student marks, cal
    ```powershell
    pip install -r requirements.txt
    ```
-4. Run tests (once implemented):
+4. Run the automated test suite:
    ```powershell
-   pytest
+   python -m pytest -q
+   ```
+5. Launch the desktop application:
+   ```powershell
+   python main.py
    ```

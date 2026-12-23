@@ -14,6 +14,7 @@ APP_VERSION = "1.0.0"
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 STUDENTS_FILE = DATA_DIR / "students.json"
+SETTINGS_FILE = DATA_DIR / "settings.json"
 REPORTS_DIR = DATA_DIR / "exports"
 
 # Allowed mark boundaries (inclusive)
@@ -40,6 +41,13 @@ DEFAULT_GRADING_SCALE = {
     "C": 55.0,
     "D": 40.0,
     "F": 0.0,
+}
+
+DEFAULT_SETTINGS = {
+    "theme": "Light",
+    "grading_scale": DEFAULT_GRADING_SCALE.copy(),
+    "minimum_average": PASS_MARK,
+    "minimum_subject_mark": PASS_MARK,
 }
 
 # Default subjects offered as suggestions in forms

@@ -116,5 +116,5 @@ python main.py
 Run the complete automated test suite using `pytest` (or `unittest`):
 
 ```powershell
-python -m pytest -v
+python -m pytest -v --import-mode=importlib tests
 ```

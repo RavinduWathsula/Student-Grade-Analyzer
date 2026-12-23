@@ -104,12 +104,11 @@ def calculate_grade(average, grading_scale=None):
     return scale_pairs[-1][0]
 
 
-def calculate_status(marks, average, pass_mark=PASS_MARK):
+def calculate_status(marks, average, pass_mark=PASS_MARK, min_subject_mark=None):
     """Determine whether a student receives 'Pass' or 'Fail'.
 
-    Default Passing Rule:
-        - Overall average must be at least 40 (pass_mark), AND
-        - Every individual subject mark must be at least 40 (pass_mark).
+    The overall average must meet ``pass_mark``. Every subject must meet
+    ``min_subject_mark`` (or ``pass_mark`` when no separate threshold is set).
 
     Args:
         marks (list | dict): Non-empty list of marks or {subject: mark} dictionary.
@@ -121,19 +120,24 @@ def calculate_status(marks, average, pass_mark=PASS_MARK):
     """
     validated_marks = validate_marks_collection(marks)
     valid_average = validate_mark(average)
-    valid_pass_mark = validate_mark(pass_mark)
+    valid_average_mark = validate_mark(pass_mark)
+    valid_subject_mark = validate_mark(
+        pass_mark if min_subject_mark is None else min_subject_mark
+    )
 
-    if valid_average < valid_pass_mark:
+    if valid_average < valid_average_mark:
         return "Fail"
 
     for score in validated_marks:
-        if score < valid_pass_mark:
+        if score < valid_subject_mark:
             return "Fail"
 
     return "Pass"
 
 
-def calculate_student_performance(subjects, grading_scale=None, pass_mark=PASS_MARK):
+def calculate_student_performance(
+    subjects, grading_scale=None, pass_mark=PASS_MARK, min_subject_mark=None
+):
     """Compute complete performance metrics from a student's subjects dictionary.
 
     Args:
@@ -148,7 +152,10 @@ def calculate_student_performance(subjects, grading_scale=None, pass_mark=PASS_M
     total = calculate_total(cleaned_subjects)
     average = calculate_average(cleaned_subjects)
     grade = calculate_grade(average, grading_scale=grading_scale)
-    status = calculate_status(cleaned_subjects, average, pass_mark=pass_mark)
+    status = calculate_status(
+        cleaned_subjects, average, pass_mark=pass_mark,
+        min_subject_mark=min_subject_mark,
+    )
 
     return {
         "subjects": cleaned_subjects,

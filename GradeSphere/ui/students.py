@@ -2,7 +2,7 @@
 
 import customtkinter as ctk
 
-from config import DEFAULT_SUBJECTS, PASS_MARK
+from config import DEFAULT_SETTINGS, DEFAULT_SUBJECTS
 from core.student_manager import (
     add_student,
     delete_student,
@@ -56,6 +56,7 @@ class StudentFormDialog(ctk.CTkToplevel):
         self.grab_set()
 
         self._build_ui()
+        self.after(80, self.name_entry.focus_set)
 
     def _build_ui(self):
         # Header
@@ -292,7 +293,7 @@ class StudentFormDialog(ctk.CTkToplevel):
             StatusBadge(
                 row,
                 text=f"{score:.1f} / 100",
-                variant="success" if score >= PASS_MARK else "danger",
+                variant="success" if score >= self.app.settings["minimum_subject_mark"] else "danger",
             ).pack(side="left", padx=8, pady=6)
 
             ctk.CTkButton(
@@ -327,6 +328,9 @@ class StudentFormDialog(ctk.CTkToplevel):
                     student_id,
                     student_name=student_name,
                     subjects=self.subjects_map,
+                    grading_scale=self.app.settings["grading_scale"],
+                    pass_mark=self.app.settings["minimum_average"],
+                    min_subject_mark=self.app.settings["minimum_subject_mark"],
                 )
             else:
                 saved = add_student(
@@ -334,6 +338,9 @@ class StudentFormDialog(ctk.CTkToplevel):
                     student_id,
                     student_name,
                     self.subjects_map,
+                    grading_scale=self.app.settings["grading_scale"],
+                    pass_mark=self.app.settings["minimum_average"],
+                    min_subject_mark=self.app.settings["minimum_subject_mark"],
                 )
         except ValueError as exc:
             self.error_label.configure(text=str(exc))
@@ -354,8 +361,9 @@ class StudentFormDialog(ctk.CTkToplevel):
 class StudentDetailDialog(ctk.CTkToplevel):
     """Modal window displaying complete individual student performance details."""
 
-    def __init__(self, master, student):
+    def __init__(self, master, student, settings=None):
         super().__init__(master)
+        self.settings = settings or DEFAULT_SETTINGS
         self.title(f"Student Details — {student['student_id']}")
         self.geometry("540x500")
         self.minsize(500, 440)
@@ -450,8 +458,8 @@ class StudentDetailDialog(ctk.CTkToplevel):
 
             StatusBadge(
                 row,
-                text="Pass" if mark >= PASS_MARK else "Below 40",
-                variant="success" if mark >= PASS_MARK else "danger",
+                text="Pass" if mark >= self.settings["minimum_subject_mark"] else f"Below {self.settings['minimum_subject_mark']:g}",
+                variant="success" if mark >= self.settings["minimum_subject_mark"] else "danger",
             ).pack(side="right", padx=10, pady=6)
 
             ctk.CTkLabel(
@@ -596,7 +604,7 @@ class StudentsPage(ctk.CTkScrollableFrame):
     def _open_view_details(self, student_id):
         student = get_student(self.app.students, student_id)
         if student is not None:
-            StudentDetailDialog(self, student)
+            StudentDetailDialog(self, student, settings=self.app.settings)
 
     def _open_edit_dialog(self, student_id):
         student = get_student(self.app.students, student_id)

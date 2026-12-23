@@ -1,0 +1,12 @@
+{
+  "theme": "Light",
+  "grading_scale": {
+    "A": 75.0,
+    "B": 65.0,
+    "C": 55.0,
+    "D": 40.0,
+    "F": 0.0
+  },
+  "minimum_average": 40.0,
+  "minimum_subject_mark": 40.0
+}

@@ -1,8 +1,28 @@
 """Shared pytest fixtures for the GradeSphere unit test suite."""
 
+from unittest import mock
+
 import pytest
 
 from core.student_manager import add_student
+from ui.app import GradeSphereApp
+
+
+@pytest.fixture(scope="session")
+def ui_app():
+    """Provide a single hidden GradeSphereApp Tk root per pytest session.
+
+    Tkinter on Windows Store Python does not reliably support recreating
+    multiple root Tk() interpreters in one process.
+    """
+    with (
+        mock.patch("ui.app.load_students", return_value=[]),
+        mock.patch("ui.app.save_students", return_value=None),
+    ):
+        app = GradeSphereApp()
+        app.withdraw()
+    yield app
+    app.destroy()
 
 
 @pytest.fixture
