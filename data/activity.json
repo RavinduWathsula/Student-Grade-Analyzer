@@ -1,5 +1,30 @@
 [
   {
+    "timestamp": "2026-12-24 19:38",
+    "category": "Marks",
+    "message": "Saved Physics mark (80.0) for Chalindu Chameesha (GS-008)"
+  },
+  {
+    "timestamp": "2026-12-24 19:38",
+    "category": "Marks",
+    "message": "Saved Chemestry mark (85.0) for Chalindu Chameesha (GS-008)"
+  },
+  {
+    "timestamp": "2026-12-24 19:37",
+    "category": "Student",
+    "message": "Added student Chalindu Chameesha (GS-008)"
+  },
+  {
+    "timestamp": "2026-12-24 19:37",
+    "category": "Settings",
+    "message": "Updated grading rules and settings"
+  },
+  {
+    "timestamp": "2026-12-24 19:37",
+    "category": "Settings",
+    "message": "Updated grading rules and settings"
+  },
+  {
     "timestamp": "2026-12-23 23:55",
     "category": "Marks",
     "message": "Saved Mathematics mark (85.0) for Dineth Bandara (GS-005)"

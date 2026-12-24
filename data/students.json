@@ -75,5 +75,13 @@
       "History": 100.0,
       "English": 75.0
     }
+  },
+  {
+    "student_id": "GS-008",
+    "name": "Chalindu Chameesha",
+    "marks": {
+      "Chemestry": 85.0,
+      "Physics": 80.0
+    }
   }
 ]

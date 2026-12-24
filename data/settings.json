@@ -8,5 +8,14 @@
     "C": 55.0,
     "D": 40.0,
     "F": 0.0
-  }
+  },
+  "subjects": [
+    "Mathematics",
+    "Science",
+    "English",
+    "ICT",
+    "History",
+    "Physics",
+    "Chemestry"
+  ]
 }
