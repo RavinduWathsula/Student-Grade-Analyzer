@@ -124,7 +124,7 @@ class TopPerformersView(ctk.CTkScrollableFrame):
         header_bar = ctk.CTkFrame(board_body, fg_color=COLORS["table_header"], corner_radius=8)
         header_bar.pack(fill="x", pady=(0, 6))
         for col, (label, weight) in enumerate(zip(headers, weights)):
-            header_bar.grid_columnconfigure(col, weight=weight)
+            header_bar.grid_columnconfigure(col, weight=weight, uniform="leaderboard_columns")
             ctk.CTkLabel(
                 header_bar,
                 text=label,
@@ -137,7 +137,7 @@ class TopPerformersView(ctk.CTkScrollableFrame):
             row = ctk.CTkFrame(board_body, fg_color=row_bg, corner_radius=8)
             row.pack(fill="x", pady=2)
             for col, weight in enumerate(weights):
-                row.grid_columnconfigure(col, weight=weight)
+                row.grid_columnconfigure(col, weight=weight, uniform="leaderboard_columns")
 
             values = [
                 f"#{index + 1}",
@@ -160,5 +160,5 @@ class TopPerformersView(ctk.CTkScrollableFrame):
                 )
                 font = FONTS["body_bold"] if col in (0, 4, 5, 6) else FONTS["body"]
                 ctk.CTkLabel(row, text=val, font=font, text_color=color).grid(
-                    row=0, column=col, sticky="w", padx=10, pady=8
+                    row=0, column=col, sticky="ew", padx=10, pady=8
                 )

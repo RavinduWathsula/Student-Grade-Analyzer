@@ -7,6 +7,7 @@ from core.calculator import generate_student_summary
 from core.student_manager import (
     add_or_update_subject_mark,
     find_student_by_id,
+    list_all_subjects,
     remove_subject_mark,
 )
 from ui.theme import COLORS, FONTS, create_page_header, create_section_card
@@ -24,6 +25,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
         self.feedback_label = None
         self.summary_container = None
         self._label_to_id = {}
+        self.subject_combo = None
 
     def refresh(self):
         """Rebuild the Marks Entry page."""
@@ -66,7 +68,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
         form_card, form_body = create_section_card(
             self,
             "Select Student & Enter Mark",
-            "Choose a student, pick or type a subject name, and enter a score between 0 and 100.",
+            "Choose a student and enter a score. Type a new subject name to add it to the student's record.",
         )
         form_card.pack(fill="x", padx=24, pady=(0, 16))
 
@@ -75,6 +77,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
         grid.grid_columnconfigure(0, weight=2)
         grid.grid_columnconfigure(1, weight=2)
         grid.grid_columnconfigure(2, weight=1)
+        grid.grid_columnconfigure(3, weight=0)
 
         ctk.CTkLabel(grid, text="Student", font=FONTS["small_bold"], text_color=COLORS["text_secondary"]).grid(
             row=0, column=0, sticky="w", pady=(0, 4)
@@ -97,14 +100,16 @@ class MarksEntryView(ctk.CTkScrollableFrame):
             button_color=COLORS["accent_blue_hover"],
         ).grid(row=1, column=0, sticky="ew")
 
-        ctk.CTkComboBox(
+        subject_choices = list(dict.fromkeys(DEFAULT_SUBJECTS + list_all_subjects(students)))
+        self.subject_combo = ctk.CTkComboBox(
             grid,
             variable=self.subject_var,
-            values=DEFAULT_SUBJECTS,
+            values=subject_choices,
             height=38,
             corner_radius=8,
             font=FONTS["body"],
-        ).grid(row=1, column=1, sticky="ew", padx=10)
+        )
+        self.subject_combo.grid(row=1, column=1, sticky="ew", padx=10)
 
         ctk.CTkEntry(
             grid,
@@ -152,7 +157,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
 
     def _handle_save_mark(self):
         student_id = self._get_selected_student_id()
-        subject = self.subject_var.get()
+        subject = self.subject_var.get().strip()
         raw_mark = self.mark_var.get().strip()
 
         try:
@@ -176,6 +181,8 @@ class MarksEntryView(ctk.CTkScrollableFrame):
             return
 
         self.mark_var.set("")
+        subject_choices = list(dict.fromkeys(DEFAULT_SUBJECTS + list_all_subjects(self.app.get_students())))
+        self.subject_combo.configure(values=subject_choices)
         self.app.save_and_log(
             f"Saved {subject.strip()} mark ({numeric_mark:.1f}) for {updated['name']} ({student_id})",
             category="Marks",

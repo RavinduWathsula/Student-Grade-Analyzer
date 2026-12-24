@@ -463,12 +463,12 @@ class StudentsView(ctk.CTkScrollableFrame):
 
         # Shared column specification (fixed minsize + weights for razor-straight alignment)
         col_specs = [
-            ("STUDENT PROFILE", 3, 250, "w"),
-            ("SUBJECTS", 0, 90, "center"),
-            ("PERFORMANCE", 2, 190, "w"),
-            ("GRADE", 0, 74, "center"),
-            ("STATUS", 0, 88, "center"),
-            ("QUICK ACTIONS", 0, 224, "e"),
+            ("STUDENT PROFILE", 3, 210, "w"),
+            ("SUBJECTS", 0, 72, "center"),
+            ("PERFORMANCE", 2, 148, "w"),
+            ("GRADE", 0, 58, "center"),
+            ("STATUS", 0, 76, "center"),
+            ("QUICK ACTIONS", 0, 204, "e"),
         ]
 
         header_bar = ctk.CTkFrame(
@@ -480,7 +480,7 @@ class StudentsView(ctk.CTkScrollableFrame):
         header_bar.pack(fill="x", pady=(0, 8))
         header_bar.grid_columnconfigure(0, weight=0, minsize=12)  # matches left accent stripe
         for idx, (label, weight, minsize, anchor) in enumerate(col_specs, start=1):
-            header_bar.grid_columnconfigure(idx, weight=weight, minsize=minsize)
+            header_bar.grid_columnconfigure(idx, weight=weight, minsize=minsize, uniform="student_columns")
             sticky = "w" if anchor == "w" else "e" if anchor == "e" else ""
             ctk.CTkLabel(
                 header_bar,
@@ -521,21 +521,25 @@ class StudentsView(ctk.CTkScrollableFrame):
                 border_width=1,
                 border_color=COLORS["card_border"],
                 corner_radius=12,
+                height=60,
             )
             row.pack(fill="x", pady=4)
+            row.pack_propagate(False)
+            row.grid_propagate(False)
+            row.grid_rowconfigure(0, minsize=58, weight=1)
             row.grid_columnconfigure(0, weight=0, minsize=12)
             for idx, (_label, weight, minsize, _anchor) in enumerate(col_specs, start=1):
-                row.grid_columnconfigure(idx, weight=weight, minsize=minsize)
+                row.grid_columnconfigure(idx, weight=weight, minsize=minsize, uniform="student_columns")
 
             # Col 0: Thin status accent stripe on the left edge of each card
             stripe_color = COLORS["success"] if summary["passed"] else COLORS["danger"]
             ctk.CTkFrame(row, fg_color=stripe_color, width=4, corner_radius=3).grid(
-                row=0, column=0, sticky="ns", padx=(6, 2), pady=10
+                row=0, column=0, sticky="ns", padx=(6, 2), pady=4
             )
 
             # Col 1: Avatar + Name & ID
             profile_cell = ctk.CTkFrame(row, fg_color="transparent")
-            profile_cell.grid(row=0, column=1, sticky="w", padx=10, pady=10)
+            profile_cell.grid(row=0, column=1, sticky="w", padx=10, pady=4)
 
             avatar_color = (
                 COLORS["accent_blue"]
@@ -586,7 +590,7 @@ class StudentsView(ctk.CTkScrollableFrame):
 
             # Col 3: Visual Average Progress Bar + Score
             perf_cell = ctk.CTkFrame(row, fg_color="transparent")
-            perf_cell.grid(row=0, column=3, sticky="ew", padx=10)
+            perf_cell.grid(row=0, column=3, sticky="ew", padx=8)
 
             bar_color = (
                 COLORS["success"]
@@ -652,7 +656,7 @@ class StudentsView(ctk.CTkScrollableFrame):
 
             # Col 6: Crisp Right-Aligned Quick Action Buttons
             actions = ctk.CTkFrame(row, fg_color="transparent")
-            actions.grid(row=0, column=6, sticky="e", padx=(6, 12), pady=8)
+            actions.grid(row=0, column=6, sticky="e", padx=(4, 8), pady=4)
 
             sid = summary["student_id"]
             sname = summary["name"]
@@ -660,7 +664,7 @@ class StudentsView(ctk.CTkScrollableFrame):
             ctk.CTkButton(
                 actions,
                 text="Marks",
-                width=56,
+                width=52,
                 height=30,
                 corner_radius=7,
                 font=FONTS["small_bold"],
@@ -672,7 +676,7 @@ class StudentsView(ctk.CTkScrollableFrame):
             ctk.CTkButton(
                 actions,
                 text="PDF",
-                width=46,
+                width=42,
                 height=30,
                 corner_radius=7,
                 font=FONTS["small_bold"],
@@ -684,7 +688,7 @@ class StudentsView(ctk.CTkScrollableFrame):
             ctk.CTkButton(
                 actions,
                 text="Edit",
-                width=46,
+                width=42,
                 height=30,
                 corner_radius=7,
                 font=FONTS["small_bold"],
@@ -699,7 +703,7 @@ class StudentsView(ctk.CTkScrollableFrame):
             ctk.CTkButton(
                 actions,
                 text="Del",
-                width=42,
+                width=38,
                 height=30,
                 corner_radius=7,
                 font=FONTS["small_bold"],

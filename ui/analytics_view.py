@@ -252,7 +252,7 @@ class AnalyticsView(ctk.CTkScrollableFrame):
             header_bar = ctk.CTkFrame(table_body, fg_color=COLORS["table_header"], corner_radius=8)
             header_bar.pack(fill="x", pady=(0, 6))
             for col, (label, weight) in enumerate(zip(headers, weights)):
-                header_bar.grid_columnconfigure(col, weight=weight)
+                header_bar.grid_columnconfigure(col, weight=weight, uniform="comparison_columns")
                 ctk.CTkLabel(
                     header_bar,
                     text=label,
@@ -265,7 +265,7 @@ class AnalyticsView(ctk.CTkScrollableFrame):
                 row = ctk.CTkFrame(table_body, fg_color=row_bg, corner_radius=8)
                 row.pack(fill="x", pady=2)
                 for col, weight in enumerate(weights):
-                    row.grid_columnconfigure(col, weight=weight)
+                    row.grid_columnconfigure(col, weight=weight, uniform="comparison_columns")
 
                 diff = comp["difference"]
                 diff_str = f"+{diff:.2f}%" if diff > 0 else f"{diff:.2f}%"
@@ -287,5 +287,5 @@ class AnalyticsView(ctk.CTkScrollableFrame):
                 ]
                 for col, (text, color, font) in enumerate(vals):
                     ctk.CTkLabel(row, text=text, font=font, text_color=color).grid(
-                        row=0, column=col, sticky="w", padx=10, pady=7
+                        row=0, column=col, sticky="ew", padx=10, pady=7
                     )

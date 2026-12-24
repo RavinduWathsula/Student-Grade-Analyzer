@@ -265,8 +265,9 @@ class DashboardView(ctk.CTkScrollableFrame):
         # ------------------------------------------------------------------
         # 3. Rule-Based Quick Insights Strip (3 columns)
         # ------------------------------------------------------------------
-        strip_frame = ctk.CTkFrame(self, fg_color="transparent")
+        strip_frame = ctk.CTkFrame(self, fg_color="transparent", height=88)
         strip_frame.pack(fill="x", padx=24, pady=(0, 14))
+        strip_frame.pack_propagate(False)
         for col in range(3):
             strip_frame.grid_columnconfigure(col, weight=1, uniform="strip")
 
@@ -600,7 +601,9 @@ class DashboardView(ctk.CTkScrollableFrame):
             border_width=1,
             border_color=COLORS["card_border"],
             corner_radius=12,
+            height=78,
         )
+        card.pack_propagate(False)
         card.grid(row=0, column=col, sticky="nsew", padx=pad)
 
         ctk.CTkFrame(card, fg_color=accent, width=5, corner_radius=4).pack(
