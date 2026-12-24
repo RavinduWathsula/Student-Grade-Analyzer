@@ -11,6 +11,7 @@ from pathlib import Path
 from config import (
     ACTIVITY_FILE,
     DEFAULT_GRADING_SCALE,
+    DEFAULT_SUBJECTS,
     PASS_MARK,
     SETTINGS_FILE,
     STUDENTS_FILE,
@@ -101,6 +102,7 @@ def get_default_settings():
         "pass_mark": PASS_MARK,
         "weak_subject_threshold": WEAK_SUBJECT_THRESHOLD,
         "grading_scale": dict(DEFAULT_GRADING_SCALE),
+        "subjects": list(DEFAULT_SUBJECTS),
     }
 
 
@@ -141,6 +143,18 @@ def load_settings(file_path=SETTINGS_FILE):
             }
         except ValueError:
             pass
+
+    loaded_subjects = loaded.get("subjects", [])
+    if isinstance(loaded_subjects, list):
+        subject_names = list(DEFAULT_SUBJECTS)
+        seen_subjects = {name.casefold() for name in subject_names}
+        for subject in loaded_subjects:
+            if isinstance(subject, str) and subject.strip():
+                clean_subject = subject.strip()
+                if clean_subject.casefold() not in seen_subjects:
+                    subject_names.append(clean_subject)
+                    seen_subjects.add(clean_subject.casefold())
+        merged["subjects"] = subject_names
 
     return merged
 

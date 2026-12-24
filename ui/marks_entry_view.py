@@ -68,7 +68,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
         form_card, form_body = create_section_card(
             self,
             "Select Student & Enter Mark",
-            "Choose a student and enter a score. Type a new subject name to add it to the student's record.",
+            "Choose a student, add a subject if needed, then enter and save its mark.",
         )
         form_card.pack(fill="x", padx=24, pady=(0, 16))
 
@@ -82,9 +82,26 @@ class MarksEntryView(ctk.CTkScrollableFrame):
         ctk.CTkLabel(grid, text="Student", font=FONTS["small_bold"], text_color=COLORS["text_secondary"]).grid(
             row=0, column=0, sticky="w", pady=(0, 4)
         )
-        ctk.CTkLabel(grid, text="Subject", font=FONTS["small_bold"], text_color=COLORS["text_secondary"]).grid(
-            row=0, column=1, sticky="w", padx=10, pady=(0, 4)
-        )
+        subject_header = ctk.CTkFrame(grid, fg_color="transparent")
+        subject_header.grid(row=0, column=1, sticky="ew", padx=10, pady=(0, 4))
+        ctk.CTkLabel(
+            subject_header,
+            text="Subject",
+            font=FONTS["small_bold"],
+            text_color=COLORS["text_secondary"],
+        ).pack(side="left")
+        ctk.CTkButton(
+            subject_header,
+            text="+ Add Subject",
+            command=self._handle_add_subject,
+            font=FONTS["small_bold"],
+            fg_color=COLORS["success_soft"],
+            hover_color=COLORS["table_header"],
+            text_color=COLORS["success"],
+            corner_radius=6,
+            height=26,
+            width=102,
+        ).pack(side="right")
         ctk.CTkLabel(grid, text="Mark (0–100)", font=FONTS["small_bold"], text_color=COLORS["text_secondary"]).grid(
             row=0, column=2, sticky="w", padx=(0, 10), pady=(0, 4)
         )
@@ -100,7 +117,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
             button_color=COLORS["accent_blue_hover"],
         ).grid(row=1, column=0, sticky="ew")
 
-        subject_choices = list(dict.fromkeys(DEFAULT_SUBJECTS + list_all_subjects(students)))
+        subject_choices = self._get_subject_choices(students)
         self.subject_combo = ctk.CTkComboBox(
             grid,
             variable=self.subject_var,
@@ -155,6 +172,44 @@ class MarksEntryView(ctk.CTkScrollableFrame):
     def _get_selected_student_id(self):
         return self._label_to_id.get(self.selected_student_var.get())
 
+    def _get_subject_choices(self, students=None):
+        students = self.app.get_students() if students is None else students
+        saved_subjects = self.app.get_settings().get("subjects", [])
+        return list(dict.fromkeys(DEFAULT_SUBJECTS + saved_subjects + list_all_subjects(students)))
+
+    def _handle_add_subject(self):
+        dialog = ctk.CTkInputDialog(text="Enter the new subject name:", title="Add Subject")
+        subject = dialog.get_input()
+        if subject is None:
+            return
+
+        subject = subject.strip()
+        if not subject:
+            self.feedback_label.configure(
+                text="Enter a subject name before adding it.",
+                text_color=COLORS["danger"],
+            )
+            return
+
+        choices = self._get_subject_choices()
+        if any(existing.casefold() == subject.casefold() for existing in choices):
+            self.feedback_label.configure(
+                text=f"{subject} is already in the subject list.",
+                text_color=COLORS["warning"],
+            )
+            self.subject_var.set(next(existing for existing in choices if existing.casefold() == subject.casefold()))
+            return
+
+        updated_settings = dict(self.app.get_settings())
+        updated_settings["subjects"] = list(updated_settings.get("subjects", [])) + [subject]
+        self.app.update_settings(updated_settings)
+        self.subject_combo.configure(values=self._get_subject_choices())
+        self.subject_var.set(subject)
+        self.feedback_label.configure(
+            text=f"Added {subject}. Enter a mark and select Save Mark to record it.",
+            text_color=COLORS["success"],
+        )
+
     def _handle_save_mark(self):
         student_id = self._get_selected_student_id()
         subject = self.subject_var.get().strip()
@@ -181,7 +236,7 @@ class MarksEntryView(ctk.CTkScrollableFrame):
             return
 
         self.mark_var.set("")
-        subject_choices = list(dict.fromkeys(DEFAULT_SUBJECTS + list_all_subjects(self.app.get_students())))
+        subject_choices = self._get_subject_choices()
         self.subject_combo.configure(values=subject_choices)
         self.app.save_and_log(
             f"Saved {subject.strip()} mark ({numeric_mark:.1f}) for {updated['name']} ({student_id})",

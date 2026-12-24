@@ -129,8 +129,9 @@ class StudentsView(ctk.CTkScrollableFrame):
         graded_count = sum(1 for s in summary["student_summaries"] if s["subject_count"] > 0)
         ungraded_count = summary["total_students"] - graded_count
 
-        stats_row = ctk.CTkFrame(self, fg_color="transparent")
+        stats_row = ctk.CTkFrame(self, fg_color="transparent", height=104)
         stats_row.pack(fill="x", padx=24, pady=(0, 14))
+        stats_row.pack_propagate(False)
         for col in range(4):
             stats_row.grid_columnconfigure(col, weight=1, uniform="stu_kpi")
 
@@ -147,16 +148,18 @@ class StudentsView(ctk.CTkScrollableFrame):
                 border_width=1,
                 border_color=COLORS["card_border"],
                 corner_radius=12,
+                height=92,
             )
+            pill.pack_propagate(False)
             pad_l = 0 if col == 0 else 7
             pad_r = 0 if col == 3 else 7
             pill.grid(row=0, column=col, sticky="nsew", padx=(pad_l, pad_r))
 
             ctk.CTkFrame(pill, fg_color=accent, width=5, corner_radius=4).pack(
-                side="left", fill="y", padx=(10, 10), pady=10
+                side="left", fill="y", padx=(10, 10), pady=8
             )
             box = ctk.CTkFrame(pill, fg_color="transparent")
-            box.pack(side="left", pady=10)
+            box.pack(side="left", pady=8)
             ctk.CTkLabel(box, text=label, font=FONTS["small"], text_color=COLORS["text_muted"]).pack(anchor="w")
             ctk.CTkLabel(box, text=val, font=("Segoe UI", 20, "bold"), text_color=COLORS["text_primary"]).pack(anchor="w")
 
@@ -463,12 +466,12 @@ class StudentsView(ctk.CTkScrollableFrame):
 
         # Shared column specification (fixed minsize + weights for razor-straight alignment)
         col_specs = [
-            ("STUDENT PROFILE", 3, 210, "w"),
-            ("SUBJECTS", 0, 72, "center"),
-            ("PERFORMANCE", 2, 148, "w"),
-            ("GRADE", 0, 58, "center"),
-            ("STATUS", 0, 76, "center"),
-            ("QUICK ACTIONS", 0, 204, "e"),
+            ("STUDENT PROFILE", 50, 210, "w"),
+            ("SUBJECTS", 11, 78, "center"),
+            ("PERFORMANCE", 35, 148, "w"),
+            ("GRADE", 9, 68, "center"),
+            ("STATUS", 11, 76, "center"),
+            ("QUICK ACTIONS", 34, 204, "e"),
         ]
 
         header_bar = ctk.CTkFrame(
@@ -539,7 +542,7 @@ class StudentsView(ctk.CTkScrollableFrame):
 
             # Col 1: Avatar + Name & ID
             profile_cell = ctk.CTkFrame(row, fg_color="transparent")
-            profile_cell.grid(row=0, column=1, sticky="w", padx=10, pady=4)
+            profile_cell.grid(row=0, column=1, sticky="ew", padx=10, pady=4)
 
             avatar_color = (
                 COLORS["accent_blue"]
